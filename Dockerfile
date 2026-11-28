@@ -7,8 +7,8 @@ COPY . .
 RUN npx ng build
 
 FROM nginx:1.27-alpine
-# nginx renders this template at start, filling in the upstream variable below.
-ENV PLATFORM_UPSTREAM=platform-service:8081
+# nginx renders this template at start, filling in the variable below. Set it to the address of the API gateway.
+ENV API_GATEWAY_URL=http://gateway:8080
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/admin-console/browser /usr/share/nginx/html
 EXPOSE 80
